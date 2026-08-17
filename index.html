@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarthak Patel — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo+Black&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF6E7;
+    --ink:#0B0B0B;
+    --yellow:#FFE400;
+    --orange:#FF4D1C;
+    --green:#00E58C;
+    --purple:#7B61FF;
+    --blue:#3D8BFF;
+    --pink:#FF5DA2;
+    --border:5px;
+    --shadow-off:9px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Space Grotesk',sans-serif;
+    overflow-x:hidden;
+    position:relative;
+  }
+  ::selection{background:var(--ink);color:var(--yellow);}
+
+  #bg-canvas{
+    position:fixed;
+    inset:0;
+    width:100vw;
+    height:100vh;
+    z-index:0;
+    pointer-events:none;
+  }
+
+  .wrap{
+    position:relative;
+    z-index:2;
+    max-width:1200px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Archivo Black',sans-serif;
+    line-height:1.05;
+    text-transform:uppercase;
+    letter-spacing:-0.5px;
+  }
+  a{color:inherit;text-decoration:none;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:var(--cream);
+    border-bottom:var(--border) solid var(--ink);
+  }
+  .nav-inner{
+    max-width:1200px;margin:0 auto;padding:16px 28px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .logo{
+    font-family:'Archivo Black',sans-serif;
+    font-size:1.6rem;
+    background:var(--ink);color:var(--yellow);
+    padding:4px 12px;
+    border:3px solid var(--ink);
+    transform:rotate(-2deg);
+    display:inline-block;
+  }
+  .nav-links{display:flex;gap:6px;list-style:none;flex-wrap:wrap;}
+  .nav-links a{
+    font-family:'JetBrains Mono',monospace;
+    font-weight:600;font-size:0.82rem;
+    text-transform:uppercase;
+    padding:8px 14px;
+    border:3px solid var(--ink);
+    background:#fff;
+    box-shadow:4px 4px 0 var(--ink);
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .nav-links a:hover{
+    transform:translate(-2px,-2px);
+    box-shadow:6px 6px 0 var(--ink);
+    background:var(--green);
+  }
+  #nav-toggle{display:none;}
+  .burger{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:92vh;
+    display:flex;flex-direction:column;justify-content:center;
+    padding-top:60px;padding-bottom:60px;
+    position:relative;
+  }
+  .tag-strip{
+    display:inline-flex;gap:8px;align-items:center;
+    background:var(--purple);color:#fff;
+    border:3px solid var(--ink);
+    padding:6px 14px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:.8rem;font-weight:600;
+    box-shadow:5px 5px 0 var(--ink);
+    width:fit-content;
+    margin-bottom:28px;
+    transform:rotate(-1deg);
+  }
+  .hero h1{
+    font-size:clamp(3rem,9vw,7.5rem);
+    color:var(--ink);
+    -webkit-text-stroke:0px;
+  }
+  .hero h1 .hl{
+    background:var(--yellow);
+    padding:0 10px;
+    box-shadow:8px 8px 0 var(--ink);
+    display:inline-block;
+    border:4px solid var(--ink);
+    margin-top:6px;
+  }
+  .hero-sub{
+    margin-top:26px;
+    max-width:640px;
+    font-size:1.1rem;
+    background:#fff;
+    border:4px solid var(--ink);
+    padding:18px 22px;
+    box-shadow:7px 7px 0 var(--ink);
+  }
+  .hero-cta{
+    margin-top:36px;
+    display:flex;gap:16px;flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;
+    text-transform:uppercase;
+    font-size:.9rem;
+    padding:16px 28px;
+    border:4px solid var(--ink);
+    background:var(--orange);
+    color:#fff;
+    box-shadow:8px 8px 0 var(--ink);
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+    display:inline-block;
+  }
+  .btn:hover{transform:translate(-4px,-4px);box-shadow:12px 12px 0 var(--ink);}
+  .btn:active{transform:translate(0,0);box-shadow:2px 2px 0 var(--ink);}
+  .btn.alt{background:#fff;color:var(--ink);}
+  .btn.alt2{background:var(--blue);}
+
+  /* marquee */
+  .marquee{
+    border-top:var(--border) solid var(--ink);
+    border-bottom:var(--border) solid var(--ink);
+    background:var(--ink);
+    color:var(--yellow);
+    overflow:hidden;
+    white-space:nowrap;
+    position:relative;z-index:2;
+    padding:14px 0;
+  }
+  .marquee-track{
+    display:inline-block;
+    animation:scroll-left 22s linear infinite;
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;
+    font-size:1.1rem;
+    text-transform:uppercase;
+  }
+  .marquee-track span{margin:0 26px;}
+  @keyframes scroll-left{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-50%);}
+  }
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{position:relative;z-index:2;padding:100px 0;}
+  .section-tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.85rem;font-weight:700;
+    text-transform:uppercase;
+    background:var(--ink);color:#fff;
+    padding:5px 12px;
+    display:inline-block;
+    margin-bottom:16px;
+    transform:rotate(-1deg);
+  }
+  .section-title{
+    font-size:clamp(2.2rem,5vw,3.6rem);
+    margin-bottom:50px;
+  }
+  .reveal{
+    opacity:0;transform:translateY(40px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* card base */
+  .card{
+    background:#fff;
+    border:4px solid var(--ink);
+    box-shadow:8px 8px 0 var(--ink);
+    padding:28px;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover{transform:translate(-5px,-5px);box-shadow:13px 13px 0 var(--ink);}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:32px;
+  }
+  .about-grid .card p{font-size:1.05rem;line-height:1.65;}
+  .stat-box{
+    background:var(--green);
+    border:4px solid var(--ink);
+    box-shadow:8px 8px 0 var(--ink);
+    padding:22px;
+    display:flex;flex-direction:column;gap:18px;
+  }
+  .stat{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px dashed var(--ink);padding-bottom:10px;}
+  .stat:last-child{border-bottom:none;padding-bottom:0;}
+  .stat b{font-family:'Archivo Black',sans-serif;font-size:1.4rem;}
+  .stat span{font-family:'JetBrains Mono',monospace;font-size:.78rem;text-transform:uppercase;}
+
+  /* ---------- TIMELINE (experience/education) ---------- */
+  .timeline{display:flex;flex-direction:column;gap:26px;}
+  .tl-item{
+    display:grid;grid-template-columns:200px 1fr;gap:24px;
+  }
+  .tl-date{
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;font-size:.85rem;
+    background:var(--yellow);
+    border:4px solid var(--ink);
+    padding:10px 14px;
+    height:fit-content;
+    box-shadow:6px 6px 0 var(--ink);
+  }
+  .tl-item h3{font-size:1.3rem;margin-bottom:4px;}
+  .tl-item .org{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:.85rem;color:var(--orange);margin-bottom:10px;text-transform:uppercase;}
+  .tl-item p{font-size:.98rem;line-height:1.6;}
+  .badge-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
+  .badge{
+    font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:700;
+    background:var(--ink);color:#fff;padding:4px 10px;
+    text-transform:uppercase;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .proj-card{
+    background:#fff;border:4px solid var(--ink);
+    box-shadow:8px 8px 0 var(--ink);
+    display:flex;flex-direction:column;
+    transition:transform .18s ease, box-shadow .18s ease;
+    overflow:hidden;
+  }
+  .proj-card:hover{transform:translate(-6px,-6px);box-shadow:14px 14px 0 var(--ink);}
+  .proj-head{
+    padding:18px 20px;border-bottom:4px solid var(--ink);
+    font-family:'Archivo Black',sans-serif;font-size:1.15rem;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .proj-num{font-family:'JetBrains Mono',monospace;font-size:.8rem;opacity:.5;}
+  .proj-body{padding:20px;flex:1;display:flex;flex-direction:column;gap:14px;}
+  .proj-body p{font-size:.92rem;line-height:1.55;}
+  .proj-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;}
+  .tag{
+    font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:700;
+    border:2px solid var(--ink);padding:3px 8px;text-transform:uppercase;
+  }
+  .proj-card:nth-child(1) .proj-head{background:var(--yellow);}
+  .proj-card:nth-child(2) .proj-head{background:var(--pink);}
+  .proj-card:nth-child(3) .proj-head{background:var(--blue);color:#fff;}
+
+  /* ---------- SKILLS ---------- */
+  .skills-wrap{display:flex;flex-wrap:wrap;gap:14px;}
+  .skill-pill{
+    font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.95rem;
+    padding:12px 20px;border:4px solid var(--ink);
+    background:#fff;box-shadow:6px 6px 0 var(--ink);
+    text-transform:uppercase;
+    transition:transform .15s ease, background .15s ease;
+    cursor:default;
+  }
+  .skill-pill:hover{transform:translate(-3px,-3px) rotate(-1deg);background:var(--yellow);}
+  .skill-pill.c1{background:var(--green);}
+  .skill-pill.c2{background:var(--purple);color:#fff;}
+  .skill-pill.c3{background:var(--orange);color:#fff;}
+
+  /* ---------- ACHIEVEMENTS / LANG / INTERESTS ---------- */
+  .three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .list-card ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+  .list-card li{
+    font-size:.92rem;line-height:1.5;
+    padding-left:22px;position:relative;
+  }
+  .list-card li::before{
+    content:"▸";position:absolute;left:0;color:var(--orange);font-weight:700;
+  }
+  .lang-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:3px dashed var(--ink);}
+  .lang-row:last-child{border-bottom:none;}
+  .lang-row b{font-family:'Archivo Black',sans-serif;font-size:1rem;}
+  .lang-row span{font-family:'JetBrains Mono',monospace;font-size:.7rem;background:var(--ink);color:#fff;padding:3px 8px;}
+  .interest-chips{display:flex;flex-wrap:wrap;gap:10px;}
+  .chip{
+    font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:700;
+    border:3px solid var(--ink);padding:8px 14px;background:var(--cream);
+  }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact-card{
+    background:var(--ink);color:#fff;
+    border:4px solid var(--ink);
+    box-shadow:10px 10px 0 var(--orange);
+    padding:52px;
+    text-align:center;
+  }
+  .contact-card h2{color:var(--yellow);font-size:clamp(2rem,5vw,3.2rem);}
+  .contact-card p{margin-top:14px;font-family:'JetBrains Mono',monospace;opacity:.85;}
+  .contact-links{display:flex;justify-content:center;gap:16px;margin-top:34px;flex-wrap:wrap;}
+  .contact-links a{
+    font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.85rem;
+    background:#fff;color:var(--ink);
+    padding:14px 22px;border:3px solid #fff;
+    box-shadow:6px 6px 0 var(--yellow);
+    transition:transform .15s ease;
+  }
+  .contact-links a:hover{transform:translate(-3px,-3px);}
+  footer{
+    text-align:center;padding:26px 0 40px;
+    font-family:'JetBrains Mono',monospace;font-size:.78rem;
+    position:relative;z-index:2;
+  }
+
+  @media (max-width:900px){
+    .about-grid,.three-col{grid-template-columns:1fr;}
+    .proj-grid{grid-template-columns:1fr;}
+    .tl-item{grid-template-columns:1fr;}
+    .nav-links{
+      position:fixed;top:0;right:-100%;height:100vh;width:78%;
+      background:var(--cream);flex-direction:column;
+      border-left:5px solid var(--ink);
+      padding:100px 24px 24px;
+      transition:right .3s ease;
+      z-index:40;
+    }
+    #nav-toggle:checked ~ .nav-links{right:0;}
+    .burger{
+      display:block;z-index:60;font-size:1.8rem;cursor:pointer;
+      border:3px solid var(--ink);background:#fff;padding:4px 12px;
+      box-shadow:4px 4px 0 var(--ink);
+    }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<nav>
+  <div class="nav-inner wrap" style="padding-left:0;padding-right:0;">
+    <a href="#home" class="logo">SP.</a>
+    <input type="checkbox" id="nav-toggle">
+    <label class="burger" for="nav-toggle">☰</label>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero wrap" id="home">
+  <div class="tag-strip">● AVAILABLE FOR OPPORTUNITIES</div>
+  <h1>SARTHAK<br>PATEL<br><span class="hl">GRADUATE STUDENT</span></h1>
+  <div class="hero-sub">
+    MS Computer Science candidate at Cleveland State University with hands‑on
+    experience building ERP tools, reverse proxy infrastructure, and full‑stack
+    web apps in PHP, SQL &amp; Power BI. Driven to bring engineering discipline
+    and self‑recognition to every team I join.
+  </div>
+  <div class="hero-cta">
+    <a href="#projects" class="btn">View Projects →</a>
+    <a href="#contact" class="btn alt">Get In Touch</a>
+    <a href="mailto:sarthak8689@gmail.com" class="btn alt2">Email Me</a>
+  </div>
+</header>
+
+<div class="marquee">
+  <div class="marquee-track mono">
+    <span>COMPUTER SCIENCE</span>•<span>SQL</span>•<span>PHP</span>•<span>POWER BI</span>•<span>PROBLEM SOLVING</span>•<span>ERP SYSTEMS</span>•<span>CLEVELAND, OH</span>•
+    <span>COMPUTER SCIENCE</span>•<span>SQL</span>•<span>PHP</span>•<span>POWER BI</span>•<span>PROBLEM SOLVING</span>•<span>ERP SYSTEMS</span>•<span>CLEVELAND, OH</span>•
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap reveal">
+    <span class="section-tag">01 / About</span>
+    <h2 class="section-title">Who I Am</h2>
+    <div class="about-grid">
+      <div class="card">
+        <p>
+          I'm a graduate student pursuing my Master's in Computer Science at
+          Cleveland State University, building on a Bachelor's in Computer
+          Engineering from the Institute of Advance Research, India. Before
+          grad school, I spent almost a year as a Jr. IT Executive Analyst
+          customizing ERP systems, writing SQL &amp; Power BI reports, and
+          rolling out automation across sales, procurement, HR and shipping
+          teams. I like taking messy manual processes and turning them into
+          clean, reliable systems.
+        </p>
+        <br>
+        <p>
+          Outside of code: cricket, travel, adventure and chasing good food —
+          fluent in English, Hindi and Gujarati.
+        </p>
+      </div>
+      <div class="stat-box">
+        <div class="stat"><b>MS CS</b><span>Cleveland State Univ.</span></div>
+        <div class="stat"><b>~1 Yr</b><span>Industry Experience</span></div>
+        <div class="stat"><b>3+</b><span>Personal Projects</span></div>
+        <div class="stat"><b>3x</b><span>TPM Awards</span></div>
+        <div class="stat"><b>3</b><span>Languages Spoken</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap reveal">
+    <span class="section-tag">02 / Work</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="timeline">
+      <div class="tl-item card">
+        <div class="tl-date mono">01/2022 – 11/2022</div>
+        <div>
+          <h3>Jr. IT Executive Analyst</h3>
+          <div class="org">SKAPS Industries</div>
+          <p>
+            Developed &amp; maintained the company's ERP platform using SQL, advanced
+            databases, Power Automate and Java — customizing modules for sales,
+            procurement, accounts, HR and shipping. Designed analytics reports with
+            I‑net, SQL and Power BI, maintained servers to reduce system load, and
+            introduced Power Automate to teammates — eliminating a large volume of
+            manual, paper‑based tasks.
+          </p>
+          <div class="badge-row">
+            <span class="badge">Employee of the Month</span>
+            <span class="badge">3x TPM Award</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item card">
+        <div class="tl-date mono">02/2021 – 06/2021</div>
+        <div>
+          <h3>Reverse Proxy Server Project</h3>
+          <div class="org">High Sky IT Solution Pvt. Ltd</div>
+          <p>
+            Built a reverse proxy server on Red Hat &amp; AWS that sits behind the
+            firewall in a private network and routes client requests to the correct
+            back‑end server — improving performance and security for the org.
+          </p>
+        </div>
+      </div>
+
+      <div class="tl-item card">
+        <div class="tl-date mono">04/2018 – 07/2018</div>
+        <div>
+          <h3>Intern — Online Examination System</h3>
+          <div class="org">Hike Branding</div>
+          <p>
+            Built a computer‑based online examination platform in PHP, cutting the
+            need for physical question papers, answer scripts and manual invigilator
+            coordination.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="wrap reveal">
+    <span class="section-tag">03 / Education</span>
+    <h2 class="section-title">Education</h2>
+    <div class="timeline">
+      <div class="tl-item card" style="background:var(--yellow);">
+        <div class="tl-date mono" style="background:#fff;">01/2023 – Present</div>
+        <div>
+          <h3>Master's in Computer Science</h3>
+          <div class="org">Cleveland State University · Cleveland, OH, USA</div>
+          <p>Graduate coursework focused on core computer science &amp; applied software engineering.</p>
+        </div>
+      </div>
+      <div class="tl-item card">
+        <div class="tl-date mono">06/2016 – 05/2021</div>
+        <div>
+          <h3>Bachelor's in Computer Engineering</h3>
+          <div class="org">Institute of Advance Research · Ahmedabad, India</div>
+          <p>Foundational computer engineering degree covering programming, databases and systems.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap reveal">
+    <span class="section-tag">04 / Work</span>
+    <h2 class="section-title">Personal Projects</h2>
+    <div class="proj-grid">
+      <div class="proj-card">
+        <div class="proj-head">Online Exam System <span class="proj-num">01</span></div>
+        <div class="proj-body">
+          <p>
+            Examinees log in with credentials tied to their admit card and reach a
+            pre‑registered profile. Answers can be edited freely within the time
+            window and lock automatically once time expires — making grading fast
+            and error‑proof.
+          </p>
+          <div class="proj-tags"><span class="tag">PHP</span><span class="tag">SQL</span><span class="tag">Web</span></div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-head">E‑Shopping Website <span class="proj-num">02</span></div>
+        <div class="proj-body">
+          <p>
+            A full online retail storefront listing goods &amp; services for purchase.
+            Built with a teammate to handle browsing, listings and checkout flow
+            end‑to‑end.
+          </p>
+          <div class="proj-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">PHP</span><span class="tag">SQL</span><span class="tag">JS</span></div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-head">Reverse Proxy Server <span class="proj-num">03</span></div>
+        <div class="proj-body">
+          <p>
+            Repurposed the Online Examination System's backend into a reverse proxy
+            server, hosted on AWS, to boost both performance and security for
+            downstream traffic.
+          </p>
+          <div class="proj-tags"><span class="tag">AWS</span><span class="tag">Red Hat</span><span class="tag">Networking</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap reveal">
+    <span class="section-tag">05 / Toolbox</span>
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-wrap">
+      <div class="skill-pill c1">C</div>
+      <div class="skill-pill c2">PHP</div>
+      <div class="skill-pill c3">HTML / CSS / JS</div>
+      <div class="skill-pill">SQL</div>
+      <div class="skill-pill c1">Power BI</div>
+      <div class="skill-pill">Problem Solving</div>
+      <div class="skill-pill c2">Communication</div>
+      <div class="skill-pill c3">Team Work</div>
+      <div class="skill-pill">Multi‑tasking</div>
+      <div class="skill-pill c1">Group Discussion</div>
+      <div class="skill-pill c2">Customer Service</div>
+      <div class="skill-pill c3">Work Ethic</div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS / LANGUAGES / INTERESTS -->
+<section id="more">
+  <div class="wrap reveal">
+    <span class="section-tag">06 / Extra</span>
+    <h2 class="section-title">Achievements &amp; More</h2>
+    <div class="three-col">
+      <div class="card list-card">
+        <h3 style="font-size:1.1rem;margin-bottom:16px;">Achievements</h3>
+        <ul>
+          <li>Developed an Automail System that cut daily repetitive tasks for many employees</li>
+          <li>Built one consolidated report replacing separate factory production, sales &amp; maintenance reports</li>
+          <li>Supported the rollout &amp; improvement of the company CRM system</li>
+          <li>Certificates: Treasure Hunt, Hunter League, Content Writing, TPM</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1.1rem;margin-bottom:16px;">Languages</h3>
+        <div class="lang-row"><b>English</b><span>FULL PROFESSIONAL</span></div>
+        <div class="lang-row"><b>Hindi</b><span>FULL PROFESSIONAL</span></div>
+        <div class="lang-row"><b>Gujarati</b><span>FULL PROFESSIONAL</span></div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1.1rem;margin-bottom:16px;">Interests</h3>
+        <div class="interest-chips">
+          <span class="chip">🏏 Cricket</span>
+          <span class="chip">✈️ Travel</span>
+          <span class="chip">⛰️ Adventure</span>
+          <span class="chip">🍔 Foodie</span>
+          <span class="chip">⚽ Sports</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap reveal">
+    <div class="contact-card">
+      <span class="section-tag" style="background:var(--yellow);color:var(--ink);">07 / Contact</span>
+      <h2>Let's Build Something</h2>
+      <p>Cleveland, Ohio, United States — open to roles &amp; collaborations.</p>
+      <div class="contact-links">
+        <a href="mailto:sarthak8689@gmail.com">✉ sarthak8689@gmail.com</a>
+        <a href="tel:2163199606">☎ (216) 319‑9606</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="mono">© 2026 SARTHAK PATEL — BUILT WITH NEO‑BRUTALISM &amp; THREE.JS</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  var canvas = document.getElementById('bg-canvas');
+  var renderer = new THREE.WebGLRenderer({canvas:canvas, alpha:true, antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(55, window.innerWidth/window.innerHeight, 0.1, 100);
+  camera.position.z = 14;
+
+  var palette = [0xFF4D1C, 0xFFE400, 0x00E58C, 0x7B61FF, 0x3D8BFF, 0xFF5DA2];
+  var geometries = [
+    new THREE.IcosahedronGeometry(1.3, 0),
+    new THREE.TorusGeometry(1, 0.35, 8, 24),
+    new THREE.BoxGeometry(1.6,1.6,1.6),
+    new THREE.OctahedronGeometry(1.3, 0),
+    new THREE.TorusKnotGeometry(0.9, 0.28, 60, 8)
+  ];
+
+  var meshes = [];
+  var COUNT = window.innerWidth < 768 ? 9 : 16;
+
+  for(var i=0;i<COUNT;i++){
+    var geo = geometries[i % geometries.length];
+    var mat = new THREE.MeshBasicMaterial({
+      color: palette[i % palette.length],
+      wireframe:true,
+      transparent:true,
+      opacity: 0.55
+    });
+    var mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(
+      (Math.random()-0.5)*26,
+      (Math.random()-0.5)*18,
+      (Math.random()-0.5)*14 - 4
+    );
+    var s = 0.6 + Math.random()*1.1;
+    mesh.scale.set(s,s,s);
+    mesh.userData.rot = {
+      x:(Math.random()-0.5)*0.01,
+      y:(Math.random()-0.5)*0.01,
+      z:(Math.random()-0.5)*0.006
+    };
+    mesh.userData.drift = {
+      x:(Math.random()-0.5)*0.004,
+      y:(Math.random()-0.5)*0.004
+    };
+    mesh.userData.baseY = mesh.position.y;
+    mesh.userData.phase = Math.random()*Math.PI*2;
+    scene.add(mesh);
+    meshes.push(mesh);
+  }
+
+  var mouseX = 0, mouseY = 0, targetX = 0, targetY = 0;
+  window.addEventListener('mousemove', function(e){
+    mouseX = (e.clientX / window.innerWidth - 0.5);
+    mouseY = (e.clientY / window.innerHeight - 0.5);
+  });
+
+  var scrollY = 0;
+  window.addEventListener('scroll', function(){
+    scrollY = window.scrollY;
+  });
+
+  window.addEventListener('resize', function(){
+    camera.aspect = window.innerWidth/window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  var clock = new THREE.Clock();
+
+  function animate(){
+    requestAnimationFrame(animate);
+    var t = clock.getElapsedTime();
+
+    targetX += (mouseX - targetX) * 0.03;
+    targetY += (mouseY - targetY) * 0.03;
+
+    camera.position.x = targetX * 2.2;
+    camera.position.y = -targetY * 2.2 + Math.sin(scrollY*0.0008)*0.6;
+    camera.lookAt(0,0,0);
+
+    meshes.forEach(function(m){
+      m.rotation.x += m.userData.rot.x;
+      m.rotation.y += m.userData.rot.y;
+      m.rotation.z += m.userData.rot.z;
+      m.position.x += m.userData.drift.x;
+      m.position.y = m.userData.baseY + Math.sin(t*0.4 + m.userData.phase) * 0.6 - scrollY*0.0025;
+
+      if(m.position.x > 15) m.position.x = -15;
+      if(m.position.x < -15) m.position.x = 15;
+    });
+
+    renderer.render(scene, camera);
+  }
+  animate();
+})();
+
+/* scroll reveal */
+var reveals = document.querySelectorAll('.reveal');
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(en.isIntersecting){ en.target.classList.add('in'); }
+  });
+}, {threshold:0.12});
+reveals.forEach(function(el){ io.observe(el); });
+
+/* close mobile nav on link click */
+document.querySelectorAll('.nav-links a').forEach(function(a){
+  a.addEventListener('click', function(){
+    document.getElementById('nav-toggle').checked = false;
+  });
+});
+</script>
+</body>
+</html>
